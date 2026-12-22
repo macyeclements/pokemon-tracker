@@ -594,7 +594,7 @@ function openPocket(id){
   <div class="picker">
    <h3>${got?"Swap in a different card":"Which card is it?"}</h3>
    <input id="cq" type="search" placeholder="Filter by set, number or rarity" autocomplete="off" aria-label="Filter cards">
-   <div class="langs" role="group" aria-label="Card language"><button data-lang="all" aria-pressed="true">All</button><button data-lang="en" aria-pressed="false">English</button><button data-lang="ja" aria-pressed="false">Japanese</button></div>
+   <div class="langs" role="group" aria-label="Card language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="all" aria-pressed="false">All</button><button data-lang="ja" aria-pressed="false">Japanese</button></div>
    <div class="cards" id="cl"></div>
    <details id="man"><summary>Card not listed? Enter it yourself</summary>
     <div class="manual"><select id="mset" aria-label="Set">${CARDS.sets.map((s,k)=>[s,k]).reverse().map(([s,k])=>`<option value="${k}">${esc(s[0])} (${s[2].slice(0,4)})</option>`).join("")}<option value="other">Other / promo</option></select>
@@ -604,7 +604,7 @@ function openPocket(id){
   </div>
  </div>`;
  const list=cardsFor(x);
- let lang="all";
+ let lang="en";
  const draw=()=>{const q=$("cq").value.trim().toLowerCase();
   const rows=list.filter(c=>(lang==="all"||(lang==="ja")===(c.lang==="ja"))&&(!q||`${c.name} ${setsOf(c)[c.s][0]} ${setsOf(c)[c.s][1]} ${c.num} ${c.r} ${c.lang==="ja"?"jp japanese":""}`.toLowerCase().includes(q))).slice(0,150);
   $("cl").innerHTML=rows.length?rows.map((c,k)=>{const s=setsOf(c)[c.s];const u=imgFor(c.s,c.num,c.img,null,c.lang);return `<button class="cr ${c.sc>=2&&x.c!=="base"?"match":""}" data-k="${list.indexOf(c)}">${u?`<img class="th" src="${esc(u)}" alt="${esc(c.name)}" data-bg="${bg(x.t)}" loading="lazy" onerror="${FALLBACK}">`:`<span class="ph0" style="background:${bg(x.t)}">${esc(c.name)}</span>`}<span><b>${esc(c.name)}</b>${c.lang==="ja"?`<span class="jp">JP</span>`:""}${c.sc>=3?` <span class="m">· matches this form</span>`:""}</span><span class="r">#${esc(c.num)}${c.lang==="ja"?"":"/"+esc(s[3])}</span><small>${esc(s[0])} · ${esc(s[1])}${s[2]?" · "+s[2].slice(0,4):""}</small><small>${esc(c.r||"")}</small></button>`}).join(""):`<p class="empty">No cards match. Use “Card not listed” below.</p>`};
